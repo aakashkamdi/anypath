@@ -1,0 +1,7 @@
+{
+  "rewrites": [
+    { "source": "/ak", "destination": "/ak.html" },
+    { "source": "/archive", "destination": "/archive.html" },
+    { "source": "/archive/:slug", "destination": "/archive/:slug.html" }
+  ]
+}

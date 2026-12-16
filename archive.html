@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Pune running archive · anypath.link</title>
+<meta name="description" content="Every Pune race anyone has recorded, with the source for each fact.">
+<link rel="canonical" href="https://anypath.link/archive">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://anypath.link/archive">
+<meta property="og:title" content="The Pune running archive">
+<meta property="og:description" content="Every Pune race anyone has recorded, with the source for each fact.">
+<meta property="og:image" content="https://anypath.link/og.png">
+<meta property="og:site_name" content="anypath.link">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="color-scheme" content="light dark">
+<style>
+@font-face{font-family:"Fraunces";src:url("/fonts/fraunces-roman.woff2") format("woff2");font-weight:100 900;font-style:normal;font-display:swap}
+@font-face{font-family:"Geist";src:url("/fonts/geist-variable.woff2") format("woff2");font-weight:100 900;font-style:normal;font-display:swap}
+:root{
+  --bg:#ffffff;--ink:#1b1b1e;--muted:#5c5c63;--rule:#deded9;--link:#0d5fb8;--link-hover:#0a4a91;
+  --serif:"Fraunces", ui-serif, Georgia, Cambria, "Times New Roman", Times, serif;
+  --sans:"Geist", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}
+@media (prefers-color-scheme: dark){
+  :root{--bg:#101012;--ink:#e9e9e5;--muted:#a3a3a9;--rule:#2b2b30;--link:#8fb9ea;--link-hover:#b6d2f2;}
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--serif);font-variant-numeric:tabular-nums;font-size:1rem;line-height:1.58;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
+.wrap{max-width:38rem;margin:0 auto;padding:clamp(2.25rem,8vh,4rem) clamp(1.15rem,5.5vw,2rem) 3rem}
+.crumb{font-family:var(--sans);font-size:0.6875rem;letter-spacing:0.12em;text-transform:uppercase;color:var(--muted);margin:0 0 1.15rem}
+.crumb a{color:var(--muted);text-decoration:none}
+.crumb a:hover{color:var(--ink)}
+h1{font-size:clamp(1.45rem,4.6vw,1.7rem);font-weight:500;font-variation-settings:"opsz" 96,"SOFT" 0,"WONK" 0;letter-spacing:-0.01em;line-height:1.2;margin:0}
+.sub{font-family:var(--sans);font-size:0.8125rem;color:var(--muted);margin:0.3rem 0 0}
+h2{font-family:var(--sans);font-size:0.875rem;font-weight:700;letter-spacing:0.005em;margin:2rem 0 0.5rem;padding-bottom:0.28rem;border-bottom:1px solid var(--rule)}
+h3{font-family:var(--sans);font-size:0.75rem;font-weight:700;letter-spacing:0.06em;color:var(--muted);margin:1.7rem 0 0.5rem}
+p{margin:0 0 0.95em}
+a{color:var(--link);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:2px}
+a:hover{color:var(--link-hover)}
+a:focus-visible{color:var(--link-hover);outline:2px solid var(--link);outline-offset:2px}
+.contents{margin:1.6rem 0 1.9rem;padding:0.7rem 0 0.75rem;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);font-family:var(--sans);font-size:0.8125rem;line-height:1.85}
+.contents .label{display:block;font-size:0.6875rem;letter-spacing:0.12em;text-transform:uppercase;color:var(--muted);margin:0 0 0.25rem}
+.contents ol{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:0 1.1rem}
+.facts{margin:1.4rem 0 0;padding:0;border-top:1px solid var(--rule)}
+.facts div{display:grid;grid-template-columns:7.5rem 1fr;gap:0 1rem;padding:0.55rem 0;border-bottom:1px solid var(--rule)}
+.facts dt{font-family:var(--sans);font-size:0.6875rem;letter-spacing:0.1em;text-transform:uppercase;color:var(--muted);padding-top:0.15rem}
+.facts dd{margin:0;font-size:0.9375rem}
+.years{list-style:none;margin:0.2rem 0 0;padding:0}
+.years li{display:grid;grid-template-columns:3.1rem 1fr;gap:0 0.85rem;padding:0.5rem 0;border-bottom:1px solid var(--rule);align-items:baseline}
+.years .yr{font-family:var(--sans);font-size:0.75rem;color:var(--muted);font-variant-numeric:tabular-nums}
+.years .what{font-size:0.9375rem;line-height:1.5}
+.years .note{display:block;font-family:var(--sans);font-size:0.75rem;color:var(--muted);margin-top:0.1rem}
+.editions{list-style:none;margin:0.3rem 0 0;padding:0}
+.editions li{padding:0.7rem 0;border-bottom:1px solid var(--rule)}
+.ed-date{font-family:var(--sans);font-size:0.75rem;letter-spacing:0.06em;text-transform:uppercase;color:var(--muted);margin:0 0 0.15rem}
+.ed-line{margin:0;font-size:0.9375rem;line-height:1.5}
+.ed-note{margin:0.3rem 0 0;font-size:0.875rem;color:var(--muted);line-height:1.5}
+.src{font-family:var(--sans);font-size:0.75rem;color:var(--muted);margin:0.28rem 0 0;line-height:1.5}
+.src a{color:var(--muted);text-decoration-color:var(--rule)}
+.src a:hover{color:var(--ink)}
+.flag{font-family:var(--sans);font-size:0.6875rem;letter-spacing:0.08em;text-transform:uppercase;color:#9a5b00}
+@media (prefers-color-scheme: dark){.flag{color:#e0a750}}
+ul.plain{list-style:none;margin:0.2rem 0 0;padding:0;font-size:0.9375rem;line-height:1.6}
+ul.plain li{padding:0.4rem 0;border-bottom:1px solid var(--rule)}
+.foot{margin:2.6rem 0 0;padding-top:0.85rem;border-top:1px solid var(--rule);font-family:var(--sans);font-size:0.75rem;color:var(--muted)}
+.foot p{margin:0 0 0.3rem}
+@media (max-width:26rem){
+  .facts div{grid-template-columns:1fr;gap:0.1rem}
+  .years li{grid-template-columns:2.7rem 1fr;gap:0 0.6rem}
+}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <p class="crumb"><a href="/">anypath.link</a> · archive</p>
+  <h1>The Pune running archive</h1>
+  <p class="sub">Every Pune race anyone has recorded, and where each fact came from.</p>
+  <p style="margin-top:1.4rem">This is a record of what the city has run, not a calendar of what is coming. It starts in 1918, when India's first marathon was run in Pune, and runs to the races of this month.</p>
+  <p>Nothing here depends on a company staying alive. The pages are plain files, there is no database and no login, and the address is permanent: if a race's own site disappears, this page still says the race happened, on what date, and who won.</p>
+  <p>Every fact carries the source it came from and the date it was checked. Where two sources disagree, or where a number looks wrong, the page says so instead of picking the tidier version.</p>
+  <nav class="contents" aria-label="Contents">
+    <span class="label">Contents</span>
+    <ol>
+      <li><a href="#by-year">By year</a></li>
+      <li><a href="#missing">What is missing</a></li>
+      <li><a href="#sources">Sources</a></li>
+    </ol>
+  </nav>
+  <h2 id="by-year">By year</h2>
+  <p class="sub" style="margin-bottom:0.9rem">Oldest first. Each line opens the race it belongs to.</p>
+  <ul class="years">
+    <li><span class="yr">1918</span><span class="what"><a href="/archive/first-marathon-1918">The first marathon in India</a><span class="note">1918 · marathon</span></span></li>
+    <li><span class="yr">1919</span><span class="what"><a href="/archive/first-marathon-1918">The first marathon in India</a><span class="note">1919 · marathon</span></span></li>
+    <li><span class="yr">1983</span><span class="what"><a href="/archive/pune-international-marathon">Pune International Marathon</a><span class="note">25 September 1983 · 1st edition · Tommy Persson (SWE) 2:24:15</span></span></li>
+    <li><span class="yr">1984</span><span class="what"><a href="/archive/pune-international-marathon">Pune International Marathon</a><span class="note">14 October 1984 · 2nd edition · Steven Marwa (TAN) 2:33:59</span></span></li>
+    <li><span class="yr">1985</span><span class="what"><a href="/archive/pune-international-marathon">Pune International Marathon</a><span class="note">20 October 1985 · 3rd edition · Savio D'Souza (IND) 2:35:11</span></span></li>
+    <li><span class="yr">1986</span><span class="what"><a href="/archive/pune-international-marathon">Pune International Marathon</a><span class="note">23 November 1986 · 4th edition · Savio D'Souza (IND) 2:31:28</span></span></li>
+    <li><span class="yr">1987</span><span class="what"><a href="/archive/pune-international-marathon">Pune International Marathon</a><span class="note">8 November 1987 · 5th edition · Francois Blommaerts (BEL) 2:29:40</span></span></li>
+    <li><span class="yr">1989</span><span class="what"><a href="/archive/pune-international-marathon">Pune International Marathon</a><span class="note">15 January 1989 · 6th edition · Yeshwant Singh Rawat (IND) 2:31:47</span></span></li>
+    <li><span class="yr">1990</span><span class="what"><a href="/archive/pune-international-marathon">Pune International Marathon</a><span class="note">23 December 1990 · 7th edition · Shivkumar Yadav (IND) 2:27:56</span></span></li>
+    <li><span class="yr">1991</span><span class="what"><a href="/archive/pune-international-marathon">Pune International Marathon</a><span class="note">15 December 1991 · 8th edition · Vithana Samarasinghe (SRI) 2:23:46</span></span></li>
+    <li><span class="yr">1992</span><span class="what"><a href="/archive/pune-international-marathon">Pune International Marathon</a><span class="note">13 December 1992 · 9th edition · Shivkumar Yadav (IND) 2:26:34</span></span></li>
+    <li><span class="yr">1993</span><span class="what"><a href="/archive/pune-international-marathon">Pune International Marathon</a><span class="note">19 December 1993 · 10th edition · Robert Nolan (AUS) 2:23:23</span></span></li>
+    <li><span class="yr">1994</span><span class="what"><a href="/archive/pune-international-marathon">Pune International Marathon</a><span class="note">18 December 1994 · 11th edition · Joshua Kipkemboi (KEN) 2:24:35</span></span></li>
+    <li><span class="yr">1996</span><span class="what"><a href="/archive/pune-international-marathon">Pune International Marathon</a><span class="note">7 January 1996 · 12th edition · Joseph Kahugu (KEN) 2:26:16</span></span></li>
+    <li><span class="yr">1997</span><span class="what"><a href="/archive/pune-international-marathon">Pune International Marathon</a><span class="note">12 January 1997 · 13th edition · Abhay Singh (IND) 2:23:08</span></span></li>
+    <li><span class="yr">1997</span><span class="what"><a href="/archive/pune-international-marathon">Pune International Marathon</a><span class="note">21 December 1997 · 14th edition · My Tahar Echchadli (MAR) 2:25:36</span></span></li>
+    <li><span class="yr">1999</span><span class="what"><a href="/archive/pune-international-marathon">Pune International Marathon</a><span class="note">17 January 1999 · 15th edition · Zablon Mokaya (KEN) 2:22:54</span></span></li>
+    <li><span class="yr">2000</span><span class="what"><a href="/archive/pune-international-marathon">Pune International Marathon</a><span class="note">23 January 2000 · 16th edition · Fedor Ryzhov (RUS) 2:25:17</span></span></li>
+    <li><span class="yr">2002</span><span class="what"><a href="/archive/pune-international-marathon">Pune International Marathon</a><span class="note">8 December 2002 · 17th edition · Ambrose Makau (KEN) 2:23:20</span></span></li>
+    <li><span class="yr">2003</span><span class="what"><a href="/archive/pune-international-marathon">Pune International Marathon</a><span class="note">14 December 2003 · 18th edition · Robert Kipyego (KEN) 2:16:36</span></span></li>
+    <li><span class="yr">2004</span><span class="what"><a href="/archive/pune-international-marathon">Pune International Marathon</a><span class="note">19 December 2004 · 19th edition · Douglas Gwandaru (KEN) 2:21:22</span></span></li>
+    <li><span class="yr">2005</span><span class="what"><a href="/archive/pune-international-marathon">Pune International Marathon</a><span class="note">4 December 2005 · 20th edition · Josephat Ndeti (KEN) 2:19:35</span></span></li>
+    <li><span class="yr">2006</span><span class="what"><a href="/archive/pune-international-marathon">Pune International Marathon</a><span class="note">26 November 2006 · 21st edition · Said Regraigui (SWE) 2:18:23</span></span></li>
+    <li><span class="yr">2007</span><span class="what"><a href="/archive/pune-international-marathon">Pune International Marathon</a><span class="note">2 December 2007 · 22nd edition · Philip Muia Makau (KEN) 2:17:32</span></span></li>
+    <li><span class="yr">2008</span><span class="what"><a href="/archive/pune-international-marathon">Pune International Marathon</a><span class="note">7 December 2008 · 23rd edition · Nelson Kirwa Rotich (KEN) 2:17:45</span></span></li>
+    <li><span class="yr">2009</span><span class="what"><a href="/archive/pune-international-marathon">Pune International Marathon</a><span class="note">6 December 2009 · 24th edition · Augustine Rono Sembri (KEN) 2:13:05</span></span></li>
+    <li><span class="yr">2010</span><span class="what"><a href="/archive/pune-international-marathon">Pune International Marathon</a><span class="note">5 December 2010 · 25th edition · Gudeta Gemechu Biratu (ETH) 2:13:20</span></span></li>
+    <li><span class="yr">2011</span><span class="what"><a href="/archive/pune-international-marathon">Pune International Marathon</a><span class="note">4 December 2011 · 26th edition · Tefera Regassa (ETH) 2:16:57</span></span></li>
+    <li><span class="yr">2012</span><span class="what"><a href="/archive/pune-international-marathon">Pune International Marathon</a><span class="note">2 December 2012 · 27th edition · Luka Kipkemboi Chelimo (KEN) 2:13:03</span></span></li>
+    <li><span class="yr">2013</span><span class="what"><a href="/archive/pune-international-marathon">Pune International Marathon</a><span class="note">1 December 2013 · 28th edition · Endale Abayne (ETH) 2:17:52</span></span></li>
+    <li><span class="yr">2014</span><span class="what"><a href="/archive/pune-international-marathon">Pune International Marathon</a><span class="note">7 December 2014 · 29th edition · Amos Maiyo (KEN) 2:18:31</span></span></li>
+    <li><span class="yr">2015</span><span class="what"><a href="/archive/pune-international-marathon">Pune International Marathon</a><span class="note">6 December 2015 · 30th edition · Belay Mamo (ETH) 2:17:35</span></span></li>
+    <li><span class="yr">2016</span><span class="what"><a href="/archive/pune-international-marathon">Pune International Marathon</a><span class="note">December 2016 · cancelled</span></span></li>
+    <li><span class="yr">2017</span><span class="what"><a href="/archive/pune-international-marathon">Pune International Marathon</a><span class="note">29 January 2017 · 31st edition · Hosea Rutto (ETH) 2:12:18</span></span></li>
+    <li><span class="yr">2017</span><span class="what"><a href="/archive/pune-international-marathon">Pune International Marathon</a><span class="note">3 December 2017 · 32nd edition · Getachew Besha (ETH) 2:15:09</span></span></li>
+    <li><span class="yr">2018</span><span class="what"><a href="/archive/bajaj-pune-half-marathon">Bajaj Allianz Pune Half Marathon</a><span class="note">9 December 2018 · half marathon · 1st edition</span></span></li>
+    <li><span class="yr">2018</span><span class="what"><a href="/archive/pune-international-marathon">Pune International Marathon</a><span class="note">2 December 2018 · 33rd edition · Zike Atlaw Debebe (ETH) 2:17:21</span></span></li>
+    <li><span class="yr">2019</span><span class="what"><a href="/archive/bajaj-pune-half-marathon">Bajaj Allianz Pune Half Marathon</a><span class="note">22 December 2019 · half marathon · 2nd edition</span></span></li>
+    <li><span class="yr">2019</span><span class="what"><a href="/archive/pune-international-marathon">Pune International Marathon</a><span class="note">2 December 2019 · 34th edition · Dadi Teka (ETH) 2:18:05</span></span></li>
+    <li><span class="yr">2021</span><span class="what"><a href="/archive/apla-pune-marathon">Apla Pune Marathon</a><span class="note">29 August 2021 · marathon / half · 1st edition</span></span></li>
+    <li><span class="yr">2022</span><span class="what"><a href="/archive/bajaj-pune-half-marathon">Bajaj Allianz Pune Half Marathon</a><span class="note">27 November 2022 · half marathon · 3rd edition</span></span></li>
+    <li><span class="yr">2022</span><span class="what"><a href="/archive/pune-international-marathon">Pune International Marathon</a><span class="note">27 February 2022 · 35th edition · Kalidas Hirave (IND) 2:24:32</span></span></li>
+    <li><span class="yr">2022</span><span class="what"><a href="/archive/pune-international-marathon">Pune International Marathon</a><span class="note">December 2022 · 36th edition · Leta Tesfaye Guteta (ETH) 2:17:27</span></span></li>
+    <li><span class="yr">2023</span><span class="what"><a href="/archive/bajaj-pune-half-marathon">Bajaj Allianz Pune Half Marathon</a><span class="note">10 December 2023 · half marathon · 4th edition</span></span></li>
+    <li><span class="yr">2023</span><span class="what"><a href="/archive/ekal-run-pune">Ekal Run Pune</a><span class="note">1 October 2023 · half marathon · 1st edition</span></span></li>
+    <li><span class="yr">2023</span><span class="what"><a href="/archive/pune-international-marathon">Pune International Marathon</a><span class="note">December 2023 · 37th edition · Kemei Elias Kiprono (KEN) 3:11:04</span></span></li>
+    <li><span class="yr">2024</span><span class="what"><a href="/archive/apla-pune-marathon">Apla Pune Marathon</a><span class="note">20 October 2024 · marathon / half · 4th edition</span></span></li>
+    <li><span class="yr">2024</span><span class="what"><a href="/archive/bajaj-pune-half-marathon">Bajaj Allianz Pune Half Marathon</a><span class="note">15 December 2024 · half marathon · 5th edition</span></span></li>
+    <li><span class="yr">2024</span><span class="what"><a href="/archive/cme-soldierathon-pune">CME Soldierathon</a><span class="note">17 November 2024 · 21K / 10K / 5K · 2nd edition</span></span></li>
+    <li><span class="yr">2024</span><span class="what"><a href="/archive/ekal-run-pune">Ekal Run Pune</a><span class="note">22 December 2024 · half marathon · 2nd edition</span></span></li>
+    <li><span class="yr">2024</span><span class="what"><a href="/archive/pune-international-marathon">Pune International Marathon</a><span class="note">December 2024 · 38th edition · Asefa Bizumeh Ayaleneh (ETH) 2:18:03</span></span></li>
+    <li><span class="yr">2025</span><span class="what"><a href="/archive/apla-pune-marathon">Apla Pune Marathon</a><span class="note">12 October 2025 · marathon / half · 5th edition</span></span></li>
+    <li><span class="yr">2025</span><span class="what"><a href="/archive/bajaj-pune-half-marathon">Bajaj Allianz Pune Half Marathon</a><span class="note">14 December 2025 · half marathon · 6th edition</span></span></li>
+    <li><span class="yr">2025</span><span class="what"><a href="/archive/cme-soldierathon-pune">CME Soldierathon</a><span class="note">17 November 2025 · 21K / 10K / 5K · 3rd edition</span></span></li>
+    <li><span class="yr">2025</span><span class="what"><a href="/archive/lokmat-maha-marathon-pune">Lokmat Maha Marathon, Pune leg</a><span class="note">16 February 2025 · 21K / 10K / 5K · 8th edition</span></span></li>
+    <li><span class="yr">2025</span><span class="what"><a href="/archive/pune-international-marathon">Pune International Marathon</a><span class="note">7 December 2025 · 39th edition · Dadi Solomon Teka (ETH) 2:18:05</span></span></li>
+    <li><span class="yr">2026</span><span class="what"><a href="/archive/cme-soldierathon-pune">CME Soldierathon</a><span class="note">15 November 2026 · 21K / 10K / 5K · 4th edition</span></span></li>
+    <li><span class="yr">2026</span><span class="what"><a href="/archive/ekal-run-pune">Ekal Run Pune</a><span class="note">4 January 2026 · half marathon · 3rd edition</span></span></li>
+    <li><span class="yr">2026</span><span class="what"><a href="/archive/pune-international-marathon">Pune International Marathon</a><span class="note">6 December 2026 · 40th edition · scheduled</span></span></li>
+    <li><span class="yr">2027</span><span class="what"><a href="/archive/ekal-run-pune">Ekal Run Pune</a><span class="note">3 January 2027 · half marathon · 4th edition · future edition</span></span></li>
+    <li><span class="yr">2027</span><span class="what"><a href="/archive/lokmat-maha-marathon-pune">Lokmat Maha Marathon, Pune leg</a><span class="note">14 February 2027 · 21K / 10K / 5K · 10th edition · future edition</span></span></li>
+    <li><span class="yr">2027</span><span class="what"><a href="/archive/pune-international-marathon">Pune International Marathon</a><span class="note">5 December 2027 · 41st edition · scheduled</span></span></li>
+  </ul>
+  <h2 id="missing">What is missing</h2>
+  <p>An archive is only worth trusting if it says where it stops.</p>
+  <ul class="plain">
+    <li>The record goes back to 1918 in two lines and then jumps to 1983. Between the first national marathon and the first Pune International Marathon I found no Pune race results at all. That gap is real in the sources, not a gap in the searching.</li>
+    <li>Pune International Marathon: no 1988, 1995, 1998, 2001, 2020 or 2021 edition appears in either of the two main sources. 2016 was cancelled over demonetisation. Four editions carry winner data that conflicts between sources, and two carry figures that look like transcription errors.</li>
+    <li>No women's result is recorded before 1985, which says more about the record keepers than about who ran.</li>
+    <li>Every race except the Pune International Marathon is missing editions. Apla Pune Marathon's 2022 and 2023 races exist in a results index but I could not date them. Lokmat's 9th Pune edition is not dated anywhere I could open. The Soldierathon's first edition is inferred from its numbering, not sourced.</li>
+    <li>A results index also carries a "Pune Marathon 2024" on 11 August 2024. I could not establish who organises it or whether it is one of the races above under another name, so it is not in the record yet.</li>
+    <li>No attendance, entry or membership numbers are kept here, on purpose. They are the first thing to be invented and the least useful to a runner in five years.</li>
+    <li>The 2026 and 2027 lines are organiser dates, not results. They are marked as scheduled.</li>
+  </ul>
+  <h2 id="sources">Sources</h2>
+  <p>Every page names its own sources. This is the whole list, with the date each was read.</p>
+  <ul class="plain">
+    <li><a href="https://www.marathonpune.com/punemarathonpastwinners.html">marathonpune.com, past winners</a> <span class="src" style="display:inline">· checked 10 December 2026</span></li>
+    <li><a href="https://www.marathonpune.com/punemarathonhistory.html">marathonpune.com, history</a> <span class="src" style="display:inline">· checked 10 December 2026</span></li>
+    <li><a href="https://en.wikipedia.org/wiki/Pune_International_Marathon">Wikipedia, Pune International Marathon</a> <span class="src" style="display:inline">· checked 10 December 2026</span></li>
+    <li><a href="https://aims-worldrunning.org/races/917.html">AIMS, Pune International Marathon</a> <span class="src" style="display:inline">· checked 10 December 2026</span></li>
+    <li><a href="https://www.olympics.com/en/news/marathons-in-india-calendar-schedule">Olympics.com, marathons in India</a> <span class="src" style="display:inline">· checked 10 December 2026</span></li>
+    <li><a href="https://www.outlookindia.com/sports/bhaag-india-bhaag-early-marathoners-who-took-the-first-steps-news-252880">Outlook India, early Indian marathoners</a> <span class="src" style="display:inline">· checked 10 December 2026</span></li>
+    <li><a href="https://indianathletics.in/approved-races-and-marathon-2018/">Athletics Federation of India, approved races 2018</a> <span class="src" style="display:inline">· checked 10 December 2026</span></li>
+    <li><a href="https://www.bajajgroup.company/blog/2022/11/01/bajaj-allianz-pune-half-marathon-announces-prize-money/">Bajaj Group newsroom, BAPHM third edition</a> <span class="src" style="display:inline">· checked 10 December 2026</span></li>
+    <li><a href="https://thebridge.in/marathon/bajaj-allianz-pune-half-marathon-sees-over-20000-partipants">The Bridge, BAPHM second edition</a> <span class="src" style="display:inline">· checked 10 December 2026</span></li>
+    <li><a href="https://mytimes.run/race/bajaj-allianz-pune-half-marathon-2019-pune-2019-12-22">mytimes, BAPHM 2019 results</a> <span class="src" style="display:inline">· checked 10 December 2026</span></li>
+    <li><a href="https://www.esakal.com/pune/pune-half-marathon-2023-live-update-bajaj-allianz-fir-page-baphm-race-categoryprizemoney-aas86">eSakal, Pune Half Marathon 2023</a> <span class="src" style="display:inline">· checked 10 December 2026</span></li>
+    <li><a href="https://worldathletics.org/competition/calendar-results">World Athletics calendar, 15 Dec 2024</a> <span class="src" style="display:inline">· checked 10 December 2026</span></li>
+    <li><a href="https://baphm.com/">baphm.com</a> <span class="src" style="display:inline">· checked 10 December 2026</span></li>
+    <li><a href="https://racemart.in/events/ekal-run-pune-2024">RaceMart, Ekal Run Pune 2024</a> <span class="src" style="display:inline">· checked 10 December 2026</span></li>
+    <li><a href="https://www.linkedin.com/posts/ftsbharat_runtoeducate-ekalrunforeducation-runforchange-activity-7112728882981564417-2WRg">Friends of Tribals Society post, Sep 2023</a> <span class="src" style="display:inline">· checked 10 December 2026</span></li>
+    <li><a href="https://www.linkedin.com/posts/ekal-fts-pune_ekalrunpune-ekalvidyalaya-runtoeducate-activity-7393650058103128064-oueQ">Ekal Pune chapter post, Nov 2025</a> <span class="src" style="display:inline">· checked 10 December 2026</span></li>
+    <li><a href="https://punerunners.com/races/">PuneRunners race calendar</a> <span class="src" style="display:inline">· checked 10 December 2026</span></li>
+    <li><a href="https://www.mahamarathon.com/seasons.php">Maha Marathon, seasons</a> <span class="src" style="display:inline">· checked 10 December 2026</span></li>
+    <li><a href="https://racemart.in/events/lokmat-maha-marathon-pune-2025">RaceMart, Lokmat Maha Marathon Pune 2025</a> <span class="src" style="display:inline">· checked 10 December 2026</span></li>
+    <li><a href="https://compete.devizalabs.com/races/tqs324p80pju27l3r2tudj07">Compete, Lokmat Maha Marathon Pune 2027</a> <span class="src" style="display:inline">· checked 10 December 2026</span></li>
+    <li><a href="https://mytimes.run/race/apla-pune-marathon-2021-pune-29-Aug-21">mytimes, Apla Pune Marathon 2021</a> <span class="src" style="display:inline">· checked 10 December 2026</span></li>
+    <li><a href="https://racemart.in/events/punit-balan-group-apla-pune-marathon">RaceMart, Apla Pune Marathon 2024</a> <span class="src" style="display:inline">· checked 10 December 2026</span></li>
+    <li><a href="https://racemart.in/events/apla-pune-marathon-season-5-2025">RaceMart, Apla Pune Marathon 2025</a> <span class="src" style="display:inline">· checked 10 December 2026</span></li>
+    <li><a href="https://www.soldierathon.com/events">Soldierathon, events</a> <span class="src" style="display:inline">· checked 10 December 2026</span></li>
+    <li><a href="https://english.bharatexpress.com/india/sbi-cme-soldierathon-set-to-honour-indian-armys-brave-soldiers-on-244th-sappers-day-at-cme-pune-178947">Bharat Express, Soldierathon 2024</a> <span class="src" style="display:inline">· checked 10 December 2026</span></li>
+  </ul>
+  <footer class="foot">
+    <p>Compiled 10 December 2026. 62 entries across 6 races and 2 pre-1983 events, including one cancelled edition and two still to be run.</p>
+    <p>Corrections are welcome on r/punerunners, with the source if you have one.</p>
+  </footer>
+</main>
+</body>
+</html>

@@ -1,0 +1,433 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aakash · anypath.link</title>
+<meta name="description" content="Aakash Kamdi, in one place.">
+<link rel="canonical" href="https://anypath.link/ak">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://anypath.link/ak">
+<meta property="og:title" content="Aakash · anypath.link">
+<meta property="og:description" content="Aakash Kamdi, in one place.">
+<meta property="og:image" content="https://anypath.link/og-ak.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Aakash, set in serif on near-black.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Aakash · anypath.link">
+<meta name="twitter:description" content="Aakash Kamdi, in one place.">
+<meta name="twitter:image" content="https://anypath.link/og-ak.png">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="theme-color" content="#0b0c0d">
+<meta name="color-scheme" content="dark">
+<link rel="preload" as="image" href="/ak-bg.webp" fetchpriority="high">
+<style>
+@font-face{font-family:"Fraunces";src:url("/fonts/fraunces-roman.woff2") format("woff2");font-weight:100 900;font-style:normal;font-display:swap}
+@font-face{font-family:"Geist";src:url("/fonts/geist-variable.woff2") format("woff2");font-weight:100 900;font-style:normal;font-display:swap}
+
+  :root{
+    --ink:#f5f2ec;
+    --ink-dim:rgba(245,242,236,.72);
+    --rule:rgba(245,242,236,.5);
+    --serif:"Fraunces", ui-serif, Georgia, Cambria, "Times New Roman", Times, serif;
+    --sans:"Geist", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  }
+  *,*::before,*::after{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%;background:#0b0c0d}
+  body{
+    margin:0;
+    min-height:100vh;
+    min-height:100dvh;
+    overflow:hidden;
+    background:#0b0c0d;
+    color:var(--ink);
+    font-family:var(--serif);
+    font-variant-numeric:tabular-nums;
+    -webkit-font-smoothing:antialiased;
+    -moz-osx-font-smoothing:grayscale;
+  }
+  /* the photo */
+  .photo{
+    position:fixed;
+    inset:0;
+    z-index:0;
+    background-image:url("/ak-bg.webp");
+    background-repeat:no-repeat;
+    background-color:#0b0c0d;
+    /* phone: crop to the centre, head inside the top third */
+    background-size:auto 152%;
+    background-position:50% 74%;
+  }
+  /* scrim: bottom-up gradient plus a light vignette, only as strong as legibility needs */
+  .scrim{
+    position:fixed;
+    inset:0;
+    z-index:1;
+    background:
+      radial-gradient(115% 85% at 50% 42%, rgba(0,0,0,0) 45%, rgba(0,0,0,.28) 100%),
+      linear-gradient(to top,
+        rgba(5,6,7,.84) 0%,
+        rgba(5,6,7,.70) 16%,
+        rgba(5,6,7,.44) 34%,
+        rgba(5,6,7,.16) 56%,
+        rgba(5,6,7,.03) 74%,
+        rgba(5,6,7,0) 88%);
+  }
+  main{
+    position:relative;
+    z-index:2;
+    min-height:100vh;
+    min-height:100dvh;
+    display:flex;
+    flex-direction:column;
+    justify-content:flex-end;
+    max-width:34rem;
+    padding:0 clamp(1.35rem,5.5vw,3rem) clamp(2.1rem,7vh,3.4rem);
+  }
+  h1{
+    font-size:clamp(1.65rem,7.2vw,2.2rem);
+    font-weight:500;
+    font-variation-settings:"opsz" 120,"SOFT" 0,"WONK" 0;
+    letter-spacing:-0.018em;
+    line-height:1.05;
+    margin:0;
+  }
+  .sub{
+    font-family:var(--sans);
+    font-size:0.6875rem;
+    letter-spacing:0.06em;
+    color:var(--ink-dim);
+    margin:0.55rem 0 0;
+  }
+  .links{
+    list-style:none;
+    margin:1.7rem 0 0;
+    padding:0;
+    font-size:1.0625rem;
+    line-height:1.35;
+  }
+  .links li{
+    display:grid;
+    grid-template-columns:max-content minmax(0,1fr);
+    column-gap:0.7rem;
+    align-items:baseline;
+    margin:0 0 0.85rem;
+  }
+  .links li:last-child{margin-bottom:0}
+  .links a{
+    color:var(--ink);
+    text-decoration:none;
+    transition:color 120ms ease-out, text-decoration-color 120ms ease-out;
+  }
+  .links a:hover{
+    text-decoration:underline;
+    text-decoration-thickness:1px;
+    text-underline-offset:4px;
+    text-decoration-color:var(--rule);
+  }
+  .links a:focus-visible{
+    outline:2px solid var(--ink);
+    outline-offset:4px;
+    text-decoration-color:var(--ink);
+  }
+  .note{
+    font-family:var(--sans);
+    font-size:0.6875rem;
+    color:var(--ink-dim);
+    justify-self:start;
+    text-align:left;
+    overflow-wrap:anywhere;
+    margin-left:0;
+  }
+  /* music: one glyph, one hairline, the track name opens the services */
+  .music{
+    margin:1.55rem 0 0;
+    font-family:var(--sans);
+    font-size:0.75rem;
+    line-height:1.4;
+  }
+  .songwrap{
+    display:inline-flex;
+    align-items:center;
+    gap:0.5rem;
+    flex-wrap:wrap;
+    row-gap:0.4rem;
+  }
+  .songwrap button{
+    background:none;
+    border:1px solid rgba(245,242,236,.22);
+    border-radius:50%;
+    width:1.5rem;
+    height:1.5rem;
+    flex:none;
+    color:var(--ink-dim);
+    font-size:0.5rem;
+    line-height:1;
+    cursor:pointer;
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    padding:0 0 1px 1px;
+    font-family:inherit;
+    -webkit-appearance:none;
+    appearance:none;
+    transition:color 120ms ease-out, border-color 120ms ease-out;
+  }
+  .songwrap button:hover{border-color:var(--rule);color:var(--ink)}
+  .songwrap button:focus-visible{outline:2px solid var(--ink);outline-offset:3px;color:var(--ink)}
+  /* the thirty seconds, as a hairline that fills */
+  .track{
+    width:2.75rem;
+    height:2px;
+    background:rgba(245,242,236,.15);
+    border-radius:1px;
+    overflow:hidden;
+    flex:none;
+  }
+  .track .fill{
+    display:block;
+    height:100%;
+    width:0;
+    background:var(--ink);
+    transition:width .5s linear;
+  }
+  .song-menu{position:relative;flex:none}
+  .song-menu summary{
+    list-style:none;
+    cursor:pointer;
+    display:inline-flex;
+    align-items:center;
+    min-height:1.5rem;
+    white-space:nowrap;
+    color:var(--ink-dim);
+    transition:color 120ms ease-out;
+  }
+  .song-menu summary::-webkit-details-marker{display:none}
+  .song-menu summary:hover,.song-menu[open] summary{color:var(--ink)}
+  .song-menu summary:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+  .song-links{
+    position:absolute;
+    left:0;
+    bottom:calc(100% + 0.6rem);
+    min-width:9.5rem;
+    z-index:5;
+    background:#0b0c0d;
+    border:1px solid rgba(245,242,236,.2);
+    border-radius:0.5rem;
+    padding:0.375rem;
+    display:flex;
+    flex-direction:column;
+  }
+  .song-links a{
+    color:var(--ink-dim);
+    font-size:0.8125rem;
+    padding:0.5rem 0.625rem;
+    border-radius:0.3rem;
+    display:block;
+    text-decoration:none;
+    transition:color 120ms ease-out, background-color 120ms ease-out;
+  }
+  .song-links a:hover,.song-links a:focus-visible{background:rgba(245,242,236,.08);color:var(--ink)}
+  .song-links a:focus-visible{outline:2px solid var(--ink);outline-offset:-2px}
+  .music audio{display:none}
+  @media (min-width:48rem){
+    /* on a wide screen the block sits over the bright valley, so the scrim
+       deepens toward the bottom-left corner and leaves the middle of the
+       photograph alone */
+    .scrim{
+      background:
+        radial-gradient(115% 85% at 50% 42%, rgba(0,0,0,0) 45%, rgba(0,0,0,.30) 100%),
+        linear-gradient(to right,
+          rgba(5,6,7,.72) 0%,
+          rgba(5,6,7,.44) 22%,
+          rgba(5,6,7,.14) 40%,
+          rgba(5,6,7,0) 55%),
+        linear-gradient(to top,
+          rgba(5,6,7,.92) 0%,
+          rgba(5,6,7,.84) 18%,
+          rgba(5,6,7,.64) 36%,
+          rgba(5,6,7,.32) 58%,
+          rgba(5,6,7,.10) 78%,
+          rgba(5,6,7,0) 92%);
+    }
+    .photo{
+      background-size:cover;
+      background-position:50% 50%;
+    }
+    main{
+      padding-left:clamp(2rem,6vw,5rem);
+      padding-bottom:clamp(2.5rem,8vh,4rem);
+    }
+    .links{font-size:1.125rem}
+    .links li{margin-bottom:1.05rem}
+  }
+  /* short landscape screens: the block sits over the bright valley, so the
+     scrim leans harder to the left and the bottom */
+  @media (max-height:26rem) and (orientation:landscape){
+    .scrim{
+      background:
+        radial-gradient(115% 85% at 55% 45%, rgba(0,0,0,0) 42%, rgba(0,0,0,.34) 100%),
+        linear-gradient(to right,
+          rgba(5,6,7,.90) 0%,
+          rgba(5,6,7,.66) 24%,
+          rgba(5,6,7,.24) 44%,
+          rgba(5,6,7,0) 60%),
+        linear-gradient(to top,
+          rgba(5,6,7,.94) 0%,
+          rgba(5,6,7,.86) 20%,
+          rgba(5,6,7,.66) 40%,
+          rgba(5,6,7,.34) 62%,
+          rgba(5,6,7,.12) 80%,
+          rgba(5,6,7,0) 94%);
+    }
+    h1{font-size:1.35rem}
+    .links{margin-top:1rem;font-size:0.9375rem}
+    .links li{margin-bottom:0.5rem}
+    .music{margin-top:0.9rem}
+  }
+  @media (prefers-reduced-motion:reduce){
+    .links a,.songwrap button,.song-menu summary,.song-links a,.track .fill{transition:none}
+  }
+
+  .xlink{
+    margin:1.35rem 0 0;
+    font-family:var(--sans);
+    font-size:0.625rem;
+    letter-spacing:0.04em;
+    line-height:1.9;
+    color:var(--ink-dim);
+  }
+  .xlink a{
+    color:var(--ink-dim);
+    text-decoration:none;
+    transition:color 120ms ease-out;
+  }
+  .xlink a:hover,.xlink a:focus-visible{
+    color:var(--ink);
+    text-decoration:underline;
+    text-underline-offset:3px;
+    text-decoration-color:var(--rule);
+  }
+  .xlink .self{color:var(--ink)}
+</style>
+</head>
+<body>
+<div class="photo" role="presentation"></div>
+<div class="scrim" role="presentation"></div>
+<main>
+  <h1>Aakash</h1>
+  <p class="sub">Links.</p>
+  <ul class="links">
+    <li><a href="https://instagram.com/dotslashaakash">Instagram</a><span class="note">@dotslashaakash</span></li>
+    <li><a href="https://x.com/skykamdi">X</a><span class="note">@skykamdi</span></li>
+    <li><a href="https://instagram.com/punerunnersclub">PuneRunners</a><span class="note">@punerunnersclub</span></li>
+    <li><a href="https://aakashkamdi.com">Website</a><span class="note">aakashkamdi.com</span></li>
+    <li><a href="https://addaakash.vercel.app">Contact card</a><span class="note">addaakash.vercel.app</span></li>
+    <li><a href="https://www.strava.com/athletes/179441194" target="_blank" rel="noopener">Strava</a><span class="note">strava.com/athletes/179441194</span></li>
+    <li><a href="https://www.strava.com/clubs/2015700" target="_blank" rel="noopener">PuneRunners on Strava</a><span class="note">strava.com/clubs/2015700</span></li>
+  </ul>
+
+  <section class="music" aria-label="Music">
+    <div class="songwrap">
+      <button type="button" id="play" aria-label="Play Pocketful of Sunshine">&#9654;</button>
+      <span class="track" aria-hidden="true"><span class="fill" id="fill"></span></span>
+      <details class="song-menu" id="songLinks">
+        <summary class="song">&#9834; pocketful of sunshine</summary>
+        <div class="song-links">
+          <a href="https://www.youtube.com/watch?v=gte3BoXKwP0" target="_blank" rel="noopener">YouTube</a>
+          <a href="https://music.youtube.com/watch?v=gte3BoXKwP0" target="_blank" rel="noopener">YouTube Music</a>
+          <a href="https://open.spotify.com/track/1uigwk5hNV84zRd5YQQRTk" target="_blank" rel="noopener">Spotify</a>
+          <a href="https://music.apple.com/in/album/pocketful-of-sunshine/434569786?i=434569791" target="_blank" rel="noopener">Apple Music</a>
+        </div>
+      </details>
+    </div>
+    <audio id="audio" preload="none" playsinline></audio>
+  </section>
+  <p class="xlink"><a href="https://anypath.link">anypath.link</a> · <a href="https://runwiki.anypath.link">runwiki</a> · <a href="https://prc.anypath.link">prc</a> · <a href="https://pp.anypath.link">pp</a></p>
+</main>
+
+<script>
+(function () {
+  // One song, the one the four service links point at. The url is Apple's
+  // 30 second preview for that track (iTunes Search API, previewUrl), looked up
+  // when this page was built, so nothing is fetched until someone presses play.
+  var SONG = "Pocketful of Sunshine";
+  var SRC = "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/ed/5e/e5/ed5ee543-0a02-c0f2-3d55-611fd7a29864/mzaf_9524300124207831673.plus.aac.p.m4a";
+
+  var audio = document.getElementById("audio");
+  var btn = document.getElementById("play");
+  var fill = document.getElementById("fill");
+  var summary = document.querySelector("#songLinks summary");
+  var label = "\u266a pocketful of sunshine";
+
+  var started = false;
+  var watchdog = null;
+
+  function paint(part) {
+    fill.style.width = (part * 100) + "%";
+  }
+
+  function stopWatchdog() {
+    if (watchdog) { clearTimeout(watchdog); watchdog = null; }
+  }
+
+  function setState(playing) {
+    btn.textContent = playing ? "\u275a\u275a" : "\u25b6";
+    btn.setAttribute("aria-label", (playing ? "Pause " : "Play ") + SONG);
+  }
+
+  function play() {
+    var p = audio.play();
+    if (p && p.catch) { p.catch(function () {}); }
+    stopWatchdog();
+    // a preview that never starts (missing, slow, blocked) says so, rather than
+    // leaving a dead button on the page
+    watchdog = setTimeout(function () {
+      watchdog = null;
+      if (audio.paused) { return; }
+      if (audio.readyState >= 2) { return; }
+      failed();
+    }, 10000);
+  }
+
+  function failed() {
+    stopWatchdog();
+    audio.pause();
+    summary.textContent = "cannot play here";
+    paint(0);
+  }
+
+  btn.addEventListener("click", function () {
+    if (audio.paused) {
+      if (!started) { started = true; audio.src = SRC; }
+      if (summary.textContent !== label) { summary.textContent = label; }
+      play();
+    } else {
+      audio.pause();
+    }
+  });
+
+  audio.addEventListener("playing", function () { stopWatchdog(); });
+  audio.addEventListener("play", function () { setState(true); });
+  audio.addEventListener("pause", function () { setState(false); stopWatchdog(); });
+  audio.addEventListener("ended", function () { setState(false); paint(0); });
+
+  audio.addEventListener("timeupdate", function () {
+    var total = audio.duration;
+    if (!total || !isFinite(total)) { total = 30; }
+    paint(Math.min(1, audio.currentTime / total));
+  });
+
+  audio.addEventListener("error", function () {
+    if (!started) { return; }
+    failed();
+  });
+
+  setState(false);
+})();
+</script>
+</body>
+</html>

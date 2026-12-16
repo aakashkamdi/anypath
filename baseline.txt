@@ -1,0 +1,25 @@
+https://anypath.link/	200	-	6687	ad4c236621e44d0d
+https://anypath.link/aakash	302	https://aakashkamdi.com	15	7c040f8633b8823d
+https://anypath.link/ak-bg.webp	200	-	112806	83311e67116c4003
+https://anypath.link/apple-touch-icon.png	200	-	993	7a52577121fb5f38
+https://anypath.link/archive	200	-	28185	c2b4c55f4326ba52
+https://anypath.link/archive/apla-pune-marathon	200	-	8244	dc1fde4dcb1b3ddc
+https://anypath.link/archive/bajaj-pune-half-marathon	200	-	10641	f3cc9722152e17eb
+https://anypath.link/archive/cme-soldierathon-pune	200	-	8323	db54da84eab7e30c
+https://anypath.link/archive/ekal-run-pune	200	-	8857	5a9bbaf33ce7b0ae
+https://anypath.link/archive/first-marathon-1918	200	-	8491	dd213022adc46fa4
+https://anypath.link/archive/lokmat-maha-marathon-pune	200	-	8028	96eb0f1e6dc84f1f
+https://anypath.link/archive/pune-international-marathon	200	-	30224	d21fc060e999c1b1
+https://anypath.link/birthdays	302	https://peakpune.com/birthdays	15	7c040f8633b8823d
+https://anypath.link/favicon-32.png	200	-	1353	f252afafb8069769
+https://anypath.link/favicon.svg	200	-	239	de5a45d7c7f92b07
+https://anypath.link/metro	302	https://peakpune.com/PuneMetroguide/	15	7c040f8633b8823d
+https://anypath.link/pune	302	https://peakpune.com	15	7c040f8633b8823d
+https://anypath.link/runners	302	https://punerunners.com	15	7c040f8633b8823d
+https://anypath.link/nope-xyz	404	-	312	echo page, "No link called nope-xyz."
+https://anypath.link/ak/	404	-	79	platform 404, "The page could not be found"
+https://anypath.link/archive/	404	-	79	platform 404
+https://anypath.link/archive/nope	404	-	79	platform 404
+https://anypath.link/foo/bar	404	-	79	platform 404
+https://anypath.link/robots.txt	404	-	312	echo page
+https://anypath.link/sitemap.xml	404	-	312	echo page

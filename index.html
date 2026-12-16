@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Index · anypath.link</title>
+<meta name="description" content="RunWiki, the sites and the short links, on one page.">
+<link rel="canonical" href="https://anypath.link/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://anypath.link/">
+<meta property="og:title" content="anypath.link">
+<meta property="og:description" content="RunWiki, the sites and the short links, on one page.">
+<meta property="og:image" content="https://anypath.link/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="anypath.link, set in serif on white.">
+<meta property="og:site_name" content="anypath.link">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="anypath.link">
+<meta name="twitter:description" content="RunWiki, the sites and the short links, on one page.">
+<meta name="twitter:image" content="https://anypath.link/og.png">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="color-scheme" content="light dark">
+<style>
+@font-face{font-family:"Fraunces";src:url("/fonts/fraunces-roman.woff2") format("woff2");font-weight:100 900;font-style:normal;font-display:swap}
+@font-face{font-family:"Geist";src:url("/fonts/geist-variable.woff2") format("woff2");font-weight:100 900;font-style:normal;font-display:swap}
+
+  :root{
+    --bg:#ffffff;
+    --ink:#1b1b1e;
+    --muted:#5c5c63;
+    --rule:#deded9;
+    --link:#0d5fb8;
+    --link-hover:#0a4a91;
+    --serif:"Fraunces", ui-serif, Georgia, Cambria, "Times New Roman", Times, serif;
+    --sans:"Geist", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#101012;
+      --ink:#e9e9e5;
+      --muted:#a3a3a9;
+      --rule:#2b2b30;
+      --link:#8fb9ea;
+      --link-hover:#b6d2f2;
+    }
+  }
+  *,*::before,*::after{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--ink);
+    font-family:var(--serif);
+    font-variant-numeric:tabular-nums;
+    font-size:1rem;
+    line-height:1.58;
+    -webkit-font-smoothing:antialiased;
+    -moz-osx-font-smoothing:grayscale;
+  }
+  .wrap{
+    max-width:38rem;
+    margin:0 auto;
+    padding:clamp(2.25rem,8vh,4rem) clamp(1.15rem,5.5vw,2rem) 3rem;
+  }
+  .crumb{
+    font-family:var(--sans);
+    font-size:0.6875rem;
+    letter-spacing:0.12em;
+    text-transform:uppercase;
+    color:var(--muted);
+    margin:0 0 1.15rem;
+  }
+  h1{
+    font-size:clamp(1.45rem,4.6vw,1.7rem);
+    font-weight:500;
+    font-variation-settings:"opsz" 96,"SOFT" 0,"WONK" 0;
+    letter-spacing:-0.01em;
+    line-height:1.2;
+    margin:0;
+  }
+  .sub{
+    font-family:var(--sans);
+    font-size:0.8125rem;
+    color:var(--muted);
+    margin:0.3rem 0 0;
+  }
+  .contents{
+    margin:1.6rem 0 1.9rem;
+    padding:0.7rem 0 0.75rem;
+    border-top:1px solid var(--rule);
+    border-bottom:1px solid var(--rule);
+    font-family:var(--sans);
+    font-size:0.8125rem;
+    line-height:1.85;
+  }
+  .contents .label{
+    display:block;
+    font-size:0.6875rem;
+    letter-spacing:0.12em;
+    text-transform:uppercase;
+    color:var(--muted);
+    margin:0 0 0.25rem;
+  }
+  .contents ol{
+    list-style:none;
+    margin:0;
+    padding:0;
+    display:flex;
+    flex-wrap:wrap;
+    gap:0 1.1rem;
+  }
+  h2{
+    font-family:var(--sans);
+    font-size:0.875rem;
+    font-weight:700;
+    letter-spacing:0.005em;
+    margin:1.85rem 0 0.4rem;
+    padding-bottom:0.28rem;
+    border-bottom:1px solid var(--rule);
+  }
+  p{margin:0 0 0.95em}
+  a{
+    color:var(--link);
+    text-decoration:underline;
+    text-decoration-thickness:1px;
+    text-underline-offset:2px;
+  }
+  a:hover{color:var(--link-hover)}
+  a:focus-visible{
+    color:var(--link-hover);
+    outline:2px solid var(--link);
+    outline-offset:2px;
+  }
+  .dir{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(12rem,1fr));
+    column-gap:2rem;
+  }
+  .dir section{min-width:0}
+  .list{
+    list-style:none;
+    margin:0;
+    padding:0;
+    font-size:0.9375rem;
+    line-height:1.72;
+  }
+  .list li{margin:0}
+  .list .note{
+    color:var(--muted);
+    font-size:0.8125rem;
+    margin-left:0.28rem;
+  }
+  .foot{
+    margin:2.6rem 0 0;
+    padding-top:0.85rem;
+    border-top:1px solid var(--rule);
+    font-family:var(--sans);
+    font-size:0.75rem;
+    color:var(--muted);
+  }
+  .foot p{margin:0 0 0.3rem}
+  @media (max-width:26rem){
+    .list{font-size:0.90625rem;line-height:1.85}
+  }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <p class="crumb">anypath.link</p>
+  <h1>Index</h1>
+  <p class="sub">RunWiki, the sites and the short links, on one page.</p>
+
+  <nav class="contents" aria-label="Contents">
+    <span class="label">Contents</span>
+    <ol>
+      <li><a href="#places">Places</a></li>
+      <li><a href="#sites">Sites</a></li>
+      <li><a href="#short-links">Short links</a></li>
+    </ol>
+  </nav>
+
+  <h2 id="places">Places</h2>
+  <ul class="list">
+    <li><a href="https://runwiki.anypath.link">runwiki.anypath.link</a> <span class="note">· the wiki</span></li>
+    <li><a href="https://anypath.link">anypath.link</a> <span class="note">· this page</span></li>
+    <li><a href="/archive">anypath.link/archive</a> <span class="note">· the Pune running archive</span></li>
+  </ul>
+
+  <h2 id="sites">Sites</h2>
+  <ul class="list">
+    <li><a href="https://punerunners.com">punerunners.com</a></li>
+    <li><a href="https://peakpune.com">peakpune.com</a></li>
+    <li><a href="https://aakashkamdi.com">aakashkamdi.com</a></li>
+  </ul>
+
+  <h2 id="short-links">Short links</h2>
+  <p>Each short link is a temporary redirect, so a destination can be changed later without breaking the address.</p>
+  <ul class="list">
+    <li><a href="/runners">anypath.link/runners</a> <span class="note">· punerunners.com</span></li>
+    <li><a href="/pune">anypath.link/pune</a> <span class="note">· peakpune.com</span></li>
+    <li><a href="/aakash">anypath.link/aakash</a> <span class="note">· aakashkamdi.com</span></li>
+    <li><a href="/metro">anypath.link/metro</a> <span class="note">· peakpune.com/PuneMetroguide</span></li>
+    <li><a href="/birthdays">anypath.link/birthdays</a> <span class="note">· peakpune.com/birthdays</span></li>
+  </ul>
+
+  <footer class="foot">
+    <p>Last updated 9 December 2026.</p>
+  </footer>
+</main>
+</body>
+</html>
