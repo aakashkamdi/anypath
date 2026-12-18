@@ -4,6 +4,7 @@
 const LINKS = {
   '/aakash': 'https://aakashkamdi.com',
   '/birthdays': 'https://peakpune.com/birthdays',
+  '/instagram': 'https://www.instagram.com/dotslashaakash/',
   '/metro': 'https://peakpune.com/PuneMetroguide/',
   '/pune': 'https://peakpune.com',
   '/runners': 'https://punerunners.com',
