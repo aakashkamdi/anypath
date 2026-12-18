@@ -3,8 +3,8 @@
 // rebuild keeps them here rather than pretending they are static.
 const LINKS = {
   '/aakash': 'https://aakashkamdi.com',
+  '/aakashig': 'https://www.instagram.com/dotslashaakash/',
   '/birthdays': 'https://peakpune.com/birthdays',
-  '/instagram': 'https://www.instagram.com/dotslashaakash/',
   '/metro': 'https://peakpune.com/PuneMetroguide/',
   '/pune': 'https://peakpune.com',
   '/runners': 'https://punerunners.com',
