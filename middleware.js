@@ -16,6 +16,7 @@ const PAGES = new Set([
   '/',
   '/ak',
   '/archive',
+ '/iosapps',
   '/archive/apla-pune-marathon',
   '/archive/bajaj-pune-half-marathon',
   '/archive/cme-soldierathon-pune',
